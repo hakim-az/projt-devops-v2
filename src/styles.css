@@ -1,0 +1,4 @@
+﻿body { font-family: Arial; background-color: #f5f5f5; }
+.container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; }
+#result .success { color: green; }
+#result .error { color: red; }
