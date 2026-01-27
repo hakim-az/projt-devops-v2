@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mon-app-js-pod
+  namespace: tp-devops-calculatrice
+  labels:
+    app: mon-app-js
+    tier: backend
+spec:
+  containers:
+    - name: mon-app-js
+      image: mon-app-js:1.0
+      ports:
+        - containerPort: 3000
+      env:
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: mon-app-js-config
+              key: LOG_LEVEL
+        - name: REDIS_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: mon-app-js-config
+              key: REDIS_HOST
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mon-app-js-secret
+              key: REDIS_PASSWORD

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mon-app-js-config
+  namespace: tp-devops-calculatrice
+data:
+  LOG_LEVEL: "info"
+  REDIS_HOST: "redis-service"

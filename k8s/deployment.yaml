@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mon-app-js
+  namespace: tp-devops-calculatrice
+  labels:
+    app: mon-app-js
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: mon-app-js
+      tier: backend
+  template:
+    metadata:
+      labels:
+        app: mon-app-js
+        tier: backend
+    spec:
+      containers:
+        - name: mon-app-js
+          image: mon-app-js:1.0
+          ports:
+            - containerPort: 3000
+          env:
+            - name: LOG_LEVEL
+              valueFrom:
+                configMapKeyRef:
+                  name: mon-app-js-config
+                  key: LOG_LEVEL
+            - name: REDIS_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: mon-app-js-config
+                  key: REDIS_HOST
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mon-app-js-secret
+                  key: REDIS_PASSWORD
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
