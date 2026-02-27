@@ -28,6 +28,11 @@ spec:
                 configMapKeyRef:
                   name: mon-app-js-config
                   key: LOG_LEVEL
+            - name: FEATURE_HEAVY
+              valueFrom:
+                configMapKeyRef:
+                  name: mon-app-js-config
+                  key: FEATURE_HEAVY
             - name: REDIS_HOST
               valueFrom:
                 configMapKeyRef:
@@ -38,6 +43,13 @@ spec:
                 secretKeyRef:
                   name: mon-app-js-secret
                   key: REDIS_PASSWORD
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "200m"
+              memory: "256Mi"
           readinessProbe:
             httpGet:
               path: /health/ready

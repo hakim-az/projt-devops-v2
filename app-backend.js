@@ -53,13 +53,22 @@ app.get('/metrics', (req, res) => {
 
 // Simulation de charge CPU (pour demo / tests)
 app.get('/heavy', (req, res) => {
+  // Verification si la fonctionnalite est activee via variable d'env
   if (!FEATURE_HEAVY) {
-    return res.status(403).json({ error: "FEATURE_HEAVY disabled" });
+    return res.status(403).json({
+      error: "FEATURE_HEAVY disabled",
+      message: "Activez FEATURE_HEAVY=true dans la ConfigMap pour tester."
+    });
   }
-  const durationMs = Number(req.query.ms || 300);
+  const durationMs = Number(req.query.ms || 500);
   const end = Date.now() + durationMs;
-  while (Date.now() < end) {}
-  res.json({ ok: true, simulatedCpuMs: durationMs });
+  // Ce blocage volontaire va faire grimper l'usage CPU du Pod
+  while (Date.now() < end) { }
+  res.json({
+    status: "busy",
+    simulatedCpuMs: durationMs,
+    msg: "La boucle while a bloque l'Event Loop."
+  });
 });
 
 module.exports = app;

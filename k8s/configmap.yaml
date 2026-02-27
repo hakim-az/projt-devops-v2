@@ -6,3 +6,4 @@ metadata:
 data:
   LOG_LEVEL: "info"
   REDIS_HOST: "redis-service"
+  FEATURE_HEAVY: "true"
